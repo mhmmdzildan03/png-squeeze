@@ -577,7 +577,8 @@ function optimalDeflate(data) {
     const considerBlock = (cand) => { if (cand && (bestBlock === null || cand.bits < bestBlock.bits)) bestBlock = cand; };
     if (n <= 600000) considerBlock(tryBlock(dpParse(data, mlen, mdist, FIXED_LIT_COST, FIXED_DIST_COST, s, e), true));
     let parse = extractParse(data, null, null, true, mlen, mdist, s, e);
-    for (let iter = 0; iter < 3; iter++) {
+    const iters = n > 2000000 ? 2 : 3;
+    for (let iter = 0; iter < iters; iter++) {
       considerBlock(tryBlock(parse, false));
       const lens = blockLengths(parse);
       if (lens === null) break;
